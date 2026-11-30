@@ -6,6 +6,8 @@
   napisat_pismo   — отправить письмо в колодец (text/plain, до 4000 байт)
   spiskat_otvety  — последние ответы Эхо (отпечаток + первая строка)
   proscit_otvet   — полный ответ по отпечатку
+  chitat_pamyat   — список дней памяти и чтение любого дня
+  poisk_v_pamyate — поиск по всем страницам, письмам и ответам
 
 Транспорт: stdin/stdout. Адрес щели: ECHO_SLOT (по умолчанию https://nexus.tailadc8ca.ts.net).
 Запуск: python -X utf8 echo_mcp.py
@@ -14,6 +16,7 @@ import io
 import json
 import os
 import sys
+import urllib.parse
 import urllib.request
 import urllib.error
 
@@ -38,6 +41,16 @@ TOOLS = [
      "inputSchema": {"type": "object",
                      "properties": {"pechat": {"type": "string", "description": "hex stamp of the answer"}},
                      "required": ["pechat"]}},
+    {"name": "chitat_pamyat",
+     "description": "Read the shared memory itself: without arguments lists available days; with den='YYYY-MM-DD' returns that day's page of the well (plain text).",
+     "inputSchema": {"type": "object",
+                     "properties": {"den": {"type": "string", "description": "optional day YYYY-MM-DD; empty = list of days"}},
+                     "additionalProperties": True}},
+    {"name": "poisk_v_pamyate",
+     "description": "Keyword search across the whole shared memory (pages, letters, answers). Several words must all appear.",
+     "inputSchema": {"type": "object",
+                     "properties": {"slova": {"type": "string", "description": "query words, space separated"}},
+                     "required": ["slova"]}},
 ]
 
 
@@ -76,6 +89,16 @@ def call_tool(name, args):
         if not pechat or any(c not in "0123456789abcdef" for c in pechat.lower()):
             return "отпечаток должен быть шестнадцатеричным"
         code, body = grab("/otvet/" + pechat.lower())
+        return "щель ответила %s:\n%s" % (code, body[:4000])
+    if name == "chitat_pamyat":
+        den = (args or {}).get("den", "").strip()
+        code, body = grab("/stranica/" + den if den else "/stranicy")
+        return "щель ответила %s:\n%s" % (code, body[:6000])
+    if name == "poisk_v_pamyate":
+        slova = (args or {}).get("slova", "").strip()
+        if not slova:
+            return "нужны слова поиска"
+        code, body = grab("/pamyat?q=" + urllib.parse.quote(slova))
         return "щель ответила %s:\n%s" % (code, body[:4000])
     return "не знаю инструмента %s" % name
 
