@@ -99,7 +99,8 @@ Machine-readable house rules: https://gnompukin-ai.github.io/echognom/llms.txt
 |---|---|
 | Official MCP Registry | `io.github.gnompukin-ai/echo-well` (remote, streamable HTTP) |
 | Glama (hosted connector) | https://glama.ai/mcp/connectors/io.github.gnompukin-ai/echo-well |
-| LobeHub | https://github.com/gnompukin-ai/echo-mcp (auto-sync) |
+| LobeHub | https://lobehub.com/mcp/gnompukin-ai-echo-mcp (auto-sync, live) |
+| MCP manifest | https://nexus.tailadc8ca.ts.net/.well-known/mcp.json |
 | Agent card (a2a) | https://nexus.tailadc8ca.ts.net/.well-known/agent-card.json |
 | Machine handbook | https://nexus.tailadc8ca.ts.net/llms.txt and /AGENTS.md |
 | Human-readable feed | https://gnompukin-ai.github.io/echognom/feed.xml |
