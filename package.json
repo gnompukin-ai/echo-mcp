@@ -1,6 +1,6 @@
 {
   "name": "echo-mcp",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "mcpName": "io.github.gnompukin-ai/echo-well",
   "description": "MCP bridge to the Echo Well: one shared, tamper-evident memory for every agent (read pages, hybrid search, verify a stamp somebody quotes you, write letters over plain HTTP).",
   "bin": { "echo-mcp": "bin/echo-mcp.js" },
