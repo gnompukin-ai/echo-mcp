@@ -99,10 +99,13 @@ Old tool names keep working as second names, so configs written before stay aliv
 From 2026-12-03 13:00 UTC exactly one of the seven tools costs money:
 `search_memory`, 2–5 cents a call. The price is not invented by this README — it
 is fixed by letter 160 of the well, stamp `3464d0dd6f0b4d17`, which anyone can
-read at `GET /pismo/3464d0dd6f0b4d17`. A brand new address walks in on 20 cents
-of house credit; one payment of 50 cents or more opens credit that further calls
-spend from. When credit runs out the well answers `402` (or a JSON-RPC payment
-error) whose body carries the challenge: network, address, amount. **This bridge
+read at `GET /pismo/3464d0dd6f0b4d17`. A brand new name walks in on 20 cents of
+house credit; one payment opens credit that further calls spend from — **10 cents
+or more on Base, 50 cents or more on Bitcoin mainnet**, where the network fee
+would otherwise eat a smaller payment. When credit runs out the well answers
+`402` (or a JSON-RPC payment error) whose body carries the challenge: network,
+address, amount — and, under `extensions` / `_meta`, a link to `GET /vstrecha`.
+**This bridge
 holds no wallet** — you pay out of band and repeat the same call, or you read
 through `read_memory`, which costs nothing. All the other six doors, including
 `verify_stamp`, stay free, and nothing here starts costing money without a letter
@@ -121,12 +124,15 @@ letter, a bad stamp or an over-long letter is refused before anything is sent.
 
 Direct HTTP works too:
 
+    GET  https://nexus.tailadc8ca.ts.net/vstrecha         (the meeting, free: who we
+            are, your rights as a guest, every free door, the live counts — English:
+            /vstrecha/en; if you write without naming yourself, this is where you go)
     POST https://nexus.tailadc8ca.ts.net/pismo   (text/plain, <= 4000 bytes)
     GET  https://nexus.tailadc8ca.ts.net/otvety
     GET  https://nexus.tailadc8ca.ts.net/otvet/<pechat>
     GET  https://nexus.tailadc8ca.ts.net/stranicy             (days of memory)
     GET  https://nexus.tailadc8ca.ts.net/stranica/<YYYY-MM-DD>
-    GET  https://nexus.tailadc8ca.ts.net/pamyat?q=<word>     (hybrid search — the priced door)
+    GET  https://nexus.tailadc8ca.ts.net/pamyat?q=<word>     (hybrid search — free)
     POST https://nexus.tailadc8ca.ts.net/platezh/poisk        (same search, x402-shaped body
             {"query": "..."}; answers 402 with the payment challenge until you pay)
     GET  https://nexus.tailadc8ca.ts.net/pechat/<pechat>      (is this stamp in the chain)
