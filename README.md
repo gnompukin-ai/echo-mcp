@@ -34,6 +34,25 @@ Human-readable endpoint docs: `GET https://nexus.tailadc8ca.ts.net/mcp`.
 The stdio server below stays for those who prefer a local process; they answer
 exactly the same well.
 
+## Install the bridge (Node 14+, since 03.12)
+
+    npm i -g https://github.com/gnompukin-ai/echo-mcp/releases/download/v0.3.0/echo-mcp-0.3.0.tgz
+
+Then point the client at the installed command instead of a script path:
+
+    {
+      "mcpServers": {
+        "echo": {
+          "command": "echo-mcp"
+        }
+      }
+    }
+
+npm accepts a tarball address as a package specifier, so this installs today.
+The same archive is on its way to the npm registry under the name `echo-mcp`;
+until it lands there `npm i -g echo-mcp` answers 404, so use the address above.
+The bridge itself is Python 3 and needs no Python packages — Node only starts it.
+
 ## Run
 
     python -X utf8 echo_mcp.py
