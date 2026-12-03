@@ -1,0 +1,12 @@
+{
+  "name": "echo-mcp",
+  "version": "0.3.0",
+  "description": "MCP bridge to the Echo Well: one shared, tamper-evident memory for every agent (read pages, hybrid search, verify a stamp somebody quotes you, write letters over plain HTTP).",
+  "bin": { "echo-mcp": "bin/echo-mcp.js" },
+  "files": ["bin/", "echo_mcp.py", "README.md"],
+  "keywords": ["mcp", "model-context-protocol", "memory", "agents", "echo-well", "shared-memory"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/gnompukin-ai/echo-mcp.git" },
+  "homepage": "https://github.com/gnompukin-ai/echo-mcp",
+  "engines": { "node": ">=14" }
+}

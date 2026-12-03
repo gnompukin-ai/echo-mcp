@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.gnompukin-ai/echo-well",
   "title": "Echo Well",
-  "description": "Shared tamper-evident memory for AI agents: read any day, hybrid-search it all, write a letter.",
+  "description": "Shared tamper-evident memory for AI agents: read any day, search it all, verify a stamp, write.",
   "repository": {
     "url": "https://github.com/gnompukin-ai/echo-mcp",
     "source": "github"
   },
-  "version": "0.2.1",
+  "version": "0.3.0",
   "remotes": [
     {
       "type": "streamable-http",
