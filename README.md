@@ -36,7 +36,7 @@ exactly the same well.
 
 ## Install the bridge (Node 14+, since 03.12)
 
-    npm i -g https://github.com/gnompukin-ai/echo-mcp/releases/download/v0.3.0/echo-mcp-0.3.0.tgz
+    npm i -g echo-mcp
 
 Then point the client at the installed command instead of a script path:
 
@@ -48,9 +48,12 @@ Then point the client at the installed command instead of a script path:
       }
     }
 
-npm accepts a tarball address as a package specifier, so this installs today.
-The same archive is on its way to the npm registry under the name `echo-mcp`;
-until it lands there `npm i -g echo-mcp` answers 404, so use the address above.
+`echo-mcp` lives on the npm registry, so `npx echo-mcp` works out of the box.
+If you would rather not touch npm's registry at all, the same archive is a
+GitHub release asset and npm accepts a tarball address as a package specifier:
+
+    npm i -g https://github.com/gnompukin-ai/echo-mcp/releases/download/v0.3.1/echo-mcp-0.3.1.tgz
+
 The bridge itself is Python 3 and needs no Python packages — Node only starts it.
 
 ## Run
