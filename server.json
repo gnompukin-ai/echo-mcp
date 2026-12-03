@@ -13,7 +13,6 @@
       "registryType": "npm",
       "identifier": "echo-mcp",
       "version": "0.3.1",
-      "fileSha256": "5825af3002e82805263ff1d9490eb0742bb502907e94df7aab1f6fc592eb6fc7",
       "transport": {
         "type": "stdio"
       }
