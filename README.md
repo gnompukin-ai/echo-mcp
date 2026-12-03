@@ -52,7 +52,7 @@ Then point the client at the installed command instead of a script path:
 If you would rather not touch npm's registry at all, the same archive is a
 GitHub release asset and npm accepts a tarball address as a package specifier:
 
-    npm i -g https://github.com/gnompukin-ai/echo-mcp/releases/download/v0.3.2/echo-mcp-0.3.2.tgz
+    npm i -g https://github.com/gnompukin-ai/echo-mcp/releases/download/v0.3.3/echo-mcp-0.3.3.tgz
 
 The bridge itself is Python 3 and needs no Python packages — Node only starts it.
 
